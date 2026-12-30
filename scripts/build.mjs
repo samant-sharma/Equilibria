@@ -35,4 +35,9 @@ for (const route of routes) {
 }
 const error = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Equilibria</title><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/original.css"><link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png"></head><body class="bg-paper text-ink"><main class="container mx-auto max-w-6xl px-4 py-20"><a class="eq-wordmark" href="/">Equilibria<span class="eq-wordmark-dot">.</span></a><h1 class="eq-headline mt-10 text-4xl">Page not found</h1><p class="mt-5 text-muted-foreground">Return to the homepage to explore Equilibria.</p><a class="mt-8 inline-block text-accent" href="/">Back to home →</a></main></body></html>';
 await writeFile(path.join(output,'404.html'),error);
+// Search engines: list every page except /offerings, which is deliberately not linked from the site.
+const site = 'https://www.equilibria.net';
+const listed = routes.filter(route => route.path !== '/offerings');
+await writeFile(path.join(output,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(route => `  <url><loc>${site}${route.path}</loc></url>`).join('\n')}\n</urlset>\n`);
+await writeFile(path.join(output,'robots.txt'),`User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site}/sitemap.xml\n`);
 console.log(`Built ${routes.length} pages with local assets in dist/.`);
