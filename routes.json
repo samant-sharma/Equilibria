@@ -103,5 +103,10 @@
     "path": "/readiness-score",
     "source": "src/pages/readiness-score.html",
     "title": "Exit Options Readiness Score | Equilibria"
+  },
+  {
+    "path": "/faq",
+    "source": "src/pages/faq.html",
+    "title": "Frequently Asked Questions | Equilibria"
   }
 ]
