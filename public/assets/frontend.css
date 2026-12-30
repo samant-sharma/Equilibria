@@ -32,11 +32,11 @@
 .eq-faq-item:last-child { border-bottom: 1px solid var(--divider); }
 .eq-faq-item summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; padding: 1.25rem 0; cursor: pointer; list-style: none; }
 .eq-faq-item summary::-webkit-details-marker { display: none; }
-.eq-faq-item summary::after { content: "+"; flex-shrink: 0; font-size: 1.5rem; line-height: 1.6rem; color: var(--accent); }
+.eq-faq-item summary::after { content: "+"; flex-shrink: 0; font-size: 1.5rem; line-height: 1.75rem; color: var(--accent); }
 .eq-faq-item[open] summary::after { content: "\2212"; }
 .eq-faq-item summary:hover h3 { color: var(--accent); }
 .eq-faq-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.eq-faq-item h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.6rem; color: var(--ink); }
+.eq-faq-item h3 { font-size: 1.375rem; line-height: 1.75rem; color: var(--ink); }
 .eq-faq-answer { padding-bottom: 1.75rem; line-height: 1.8; color: var(--muted-foreground); }
 .eq-faq-answer > * + * { margin-top: 1rem; }
 .eq-faq-answer > p, .eq-faq-answer > ul, .eq-faq-answer > ol { max-width: 46rem; }
@@ -46,16 +46,18 @@
 .eq-faq-answer li + li { margin-top: .5rem; }
 .eq-faq-answer strong { font-weight: 600; color: var(--ink); }
 .eq-faq-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-.eq-faq-table { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.6; }
-.eq-faq-table th, .eq-faq-table td { border: 1px solid var(--divider); padding: .75rem 1rem; text-align: left; vertical-align: top; }
-.eq-faq-table thead th { background: var(--paper-2); font-weight: 600; color: var(--ink); }
-.eq-faq-table tbody th { font-weight: 500; color: var(--ink); }
+.eq-faq-table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5rem; color: var(--ink); }
+.eq-faq-table th, .eq-faq-table td { border: 1px solid var(--divider); padding: 1rem; text-align: left; vertical-align: top; }
+.eq-faq-table thead th { background: var(--paper-2); }
+.eq-faq-table tbody th { font-weight: 400; }
 .eq-faq-note { margin-top: 3rem; font-size: .875rem; line-height: 1.7; color: var(--muted-foreground); }
 @media (min-width: 1024px) {
   .eq-faq-layout { grid-template-columns: 14rem minmax(0, 1fr); gap: 4rem; }
   .eq-faq-topics { position: sticky; top: 6rem; align-self: start; }
 }
 @media (max-width: 639px) {
+  .eq-faq-item h3 { font-size: 1.25rem; }
+  .eq-faq-table { font-size: .875rem; }
   .eq-faq-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .eq-faq-table, .eq-faq-table tbody, .eq-faq-table tr, .eq-faq-table tbody th, .eq-faq-table td { display: block; }
   .eq-faq-table tr { border: 1px solid var(--divider); padding: .75rem 1rem; }
