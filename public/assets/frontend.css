@@ -71,3 +71,10 @@
   header nav[aria-label="Marketing"] { gap: .75rem; }
   header nav[aria-label="Marketing"] > a, header nav[aria-label="Marketing"] > div > button { font-size: .8125rem; white-space: nowrap; }
 }
+
+/* Below full desktop width, open the header dropdowns inward so they stay on screen and never widen the page */
+@media (min-width: 768px) and (max-width: 1199px) {
+  header nav[aria-label="Marketing"] > div > [aria-hidden] { --tw-translate-x: 0px; }
+  header nav[aria-label="Marketing"] > div:first-child > [aria-hidden] { left: 0; }
+  header nav[aria-label="Marketing"] > div:last-child > [aria-hidden] { left: auto; right: 0; }
+}
